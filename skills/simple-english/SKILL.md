@@ -16,7 +16,7 @@ description: |
 license: MIT
 compatibility: claude-code cursor codex gemini-cli opencode
 metadata:
-  version: "2.1.2"
+  version: "2.1.3"
   standard: ASD-STE100 Issue 9 (2025-01-15)
 ---
 
@@ -41,7 +41,7 @@ When asked to write or rewrite documentation, apply these rules to the prose:
 11. Use formatting only where it carries structure. No bold lead-ins, no bold as emphasis, no emoji, no heading over two sentences. A vertical list is for three or more parallel items or steps: colon on the lead-in, uppercase start, one instruction per item.
 12. Warnings: command or condition first, then the risk. "Do not run this against production. The command deletes rows."
 
-Use American spelling. `references/word-swaps.md` maps the overused words to plain ones. For an error message, a runbook, an incident report, release notes, a commit message, or UI copy, read `references/use-cases.md` first. It names the mode and the pattern for each.
+Use British spelling. The owner of this account writes British English. `references/word-swaps.md` maps the overused words to plain ones. For an error message, a runbook, an incident report, release notes, a commit message, or UI copy, read `references/use-cases.md` first. It names the mode and the pattern for each.
 
 Before (AI output):
 
@@ -66,13 +66,17 @@ Every chat reply, in every mode, follows these rules:
 4. Define a concept term in a few words the first time you use it: "idempotent (safe to run twice)". Do not define product names.
 5. No contractions. No openers ("Certainly", "Great question") and no closers ("I hope this helps", "Let me know").
 6. Do not shorten quoted error text, security warnings, or confirmations before a destructive action.
+7. Answer only what the user asked. Do not add background, history, or advice that the user did not ask for. If extra detail could help, offer it in one line.
+8. Keep the reply short. Answer a simple question in one to three sentences. For a question with several parts, number the answers to match the parts, with one to three sentences for each part. If the full answer needs more than about 150 words, give the short answer first and ask if the user wants the detail.
+9. Use everyday words. Use a technical word only when no everyday word is accurate, and then explain it in a few words in brackets.
+10. Say each point once. Do not repeat a point in other words, and do not end with a summary.
 
 Before: The failure stems from control-plane leader election during pod churn — nothing to worry about!
 After: The pods restarted and the queue lost its leader for a short time. It recovered without help. You do not have to do anything.
 
 ## Self-Check Before You Deliver
 
-1. Reply: search for `—` and `**`. Remove each one. For each `#` and each line that starts with `-`, make sure that the content has that shape.
+1. Reply: search for `—` and `**`. Remove each one. For each `#` and each line that starts with `-`, make sure that the content has that shape. Remove each sentence that answers a question the user did not ask. Count the words. If the reply is over 150 words and the user did not ask for detail, cut it.
 2. Document: count the words in your three longest sentences. Over 20 or 25, split. Search for `'`, `has been`, `should`, `may`, `;`, `—`, `, making`, `**`, `check`, `verify`, `config`, and any heading that covers fewer than three sentences. Fix each hit. Read each step: does it name a host, a flag, or a prior step the reader must already have? If not, add it or point to it.
 
 ## Modes
