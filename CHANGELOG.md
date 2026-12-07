@@ -2,6 +2,14 @@
 
 Each entry names the version, the date, and the measured effect where one exists.
 
+## 2.1.3, 2026-12-07 (fork)
+
+- Added: four reply rules. Answer only what the user asked. Keep the reply short, with about 150 words at most unless the user asks for detail. Use everyday words. Say each point once. The skill, the output style and the system prompt carry them.
+- Added: two reply self-checks. Remove sentences that answer a question the user did not ask, and cut a reply over 150 words.
+- Changed: British spelling replaces American spelling.
+- Changed: the word-budget prompt no longer asks for five sentences at most, because 2.1.0 removed that cap.
+- Not tested: no benchmark ran on this release.
+
 ## 2.1.2, 2026-11-10
 
 - Changed: the reply rule. A reply is prose by default. A label line, a list,
